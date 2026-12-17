@@ -1,12 +1,3 @@
-*.d
-*.o
-*.bin
-*.elf
-codehandler/*.h
-kernel/asm/*.h
-kernel/kernel.map
-loader/build/
-loader/data/kernel.zip
-nintendont/boot.dol
-fatfs/*.a
-codehandler/*.hdist/
+build/
+build-l/
+__pycache__/
