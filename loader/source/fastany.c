@@ -41,7 +41,8 @@ void FastAny_Configure(const char *launchDir)
 	}
 
 	ncfg->Config &= ~(NIN_CFG_DEBUGGER | NIN_CFG_DEBUGWAIT | NIN_CFG_OSREPORT |
-			NIN_CFG_LOG | NIN_CFG_ARCADE_MODE | NIN_CFG_BBA_EMU | NIN_CFG_USB);
+			NIN_CFG_LOG | NIN_CFG_ARCADE_MODE | NIN_CFG_BBA_EMU | NIN_CFG_USB |
+			NIN_CFG_REMLIMIT); /* REMLIMIT = "Unlock Read Speed": always off */
 	ncfg->Config |= NIN_CFG_CHEATS | NIN_CFG_CHEAT_PATH | NIN_CFG_AUTO_BOOT | NIN_CFG_SKIP_IPL;
 
 	/* 480p needs a component cable (or an HDMI adapter that reports as one).
