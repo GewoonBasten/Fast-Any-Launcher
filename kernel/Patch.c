@@ -4574,6 +4574,28 @@ void DoPatches( char *Buffer, u32 Length, u32 DiscOffset )
 					|| NinForceMode == NIN_VID_FORCE_MPAL)
 				video60hzPatch = true; //480i 60hz
 		}
+		if( GAME_ID == 0x474D5350 && ConfigGetConfig(NIN_CFG_FORCE_PROG) ) // Super Mario Sunshine PAL
+		{
+			// The PAL game picks its 50Hz render modes at runtime, so the generic
+			// mode table patches are not enough. Make it believe it runs on an
+			// NTSC progressive console and force every VIConfigure call to 480p.
+			// Addresses are GMSP01 main.dol: OSGetProgressiveMode 8033FF1C,
+			// VIGetTvFormat 803488F8, VIConfigure 80347DA8, SMSVFilter_* 803D6B28/30.
+			if( read32(0x00347DC0) == 0x3BE30000 ) // addi r31,r3,0 in VIConfigure
+			{
+				write32(0x0033FF1C, 0x38600001); // OSGetProgressiveMode: li r3,1
+				write32(0x0033FF20, 0x4E800020); // blr
+				write32(0x003488F8, 0x38600000); // VIGetTvFormat: li r3,0 (VI_NTSC)
+				write32(0x003488FC, 0x4E800020); // blr
+				// progressive output needs no flicker filter
+				write32(0x003D6B30, read32(0x003D6B28));
+				write32(0x003D6B34, read32(0x003D6B2C));
+				PatchBL(PatchCopy(SMSPalForceProg, SMSPalForceProg_size), 0x00347DC0);
+				dbgprintf("Patch:Forced Super Mario Sunshine PAL to 480p\r\n");
+			}
+			else
+				dbgprintf("Patch:Super Mario Sunshine PAL 480p patch did not match\r\n");
+		}
 		if( TITLE_ID == 0x47454F ) // Capcom vs. SNK 2 EO
 		{
 			//fix for force progressive
