@@ -18,7 +18,3 @@ devkitPPC and devkitARM with libogc 2.x (Docker images `devkitpro/devkitppc:2025
 cmake -S launcher -B build -DLAUNCHER_OUTPUT_ZIP=$PWD/build/sms_fastany_launcher.zip
 cmake --build build
 ```
-
-## Credits
-
-Based on the launcher from [Moonshine](https://github.com/panther03/moonshine) (GPLv3), which builds on Nintendont and Better-Nintendont. Codes by the gct.zint.ch authors.
