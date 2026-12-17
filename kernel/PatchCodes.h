@@ -107,6 +107,7 @@
 #include "asm/tcp_delete.h"
 #include "asm/Return0.h"
 #include "asm/Return1.h"
+#include "asm/SMSPalForceProg.h"
 #include "asm/ReturnMinus1.h"
 #include "asm/KeyboardRead.h"
 

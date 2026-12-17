@@ -51,6 +51,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
 #include "ff_utf8.h"
 #include "diskio.h"
+#include "fastany.h"
 // from diskio.c
 extern DISC_INTERFACE *driver[_VOLUMES];
 
@@ -131,7 +132,7 @@ bool wiiVCInternal = false;
 /**
  * Update meta.xml.
  */
-static void updateMetaXml(void)
+static void __attribute__((unused)) updateMetaXml(void)
 {
 	char filepath[MAXPATHLEN];
 	bool dir_argument_exists = strlen(launch_dir);
@@ -788,45 +789,12 @@ int main(int argc, char **argv)
 	free(fontbuffer);
 	//gprintf("Font: 0x1AFF00 starts with %.4s, 0x1FCF00 with %.4s\n", (char*)0x93100000, (char*)0x93100000 + 0x4D000);
 
-	// Update meta.xml.
-	updateMetaXml();
+	// The Fast Any% launcher ships its own meta.xml, so leave it alone.
 
 	if(argsboot == false)
 	{
-		// Load titles.txt.
-		LoadTitles();
-
-		if (LoadNinCFG() == false)
-		{
-			memset(ncfg, 0, sizeof(NIN_CFG));
-
-			ncfg->Magicbytes = 0x01070CF6;
-			ncfg->Version = NIN_CFG_VERSION;
-			ncfg->Language = NIN_LAN_AUTO;
-			ncfg->MaxPads = NIN_CFG_MAXPAD;
-			ncfg->MemCardBlocks = 0x2;//251 blocks
-		}
-
-		// Prevent autobooting if B is pressed
-		int i = 0;
-		while((ncfg->Config & NIN_CFG_AUTO_BOOT) && i < 1000000) // wait for wiimote re-synch
-		{
-			if (i == 0) {
-				PrintInfo();
-				PrintFormat(DEFAULT_SIZE, BLACK, 320 - 90, MENU_POS_Y + 20*10, "B: Cancel Autoboot");
-				GRRLIB_Render();
-				ClearScreen();
-			}
-			
-			FPAD_Update();
-
-			if (FPAD_Cancel(0)) {
-				ncfg->Config &= ~NIN_CFG_AUTO_BOOT;
-				break;
-			}
-
-			i++;
-		}
+		// Fast Any% launcher: fixed configuration, no game menu.
+		FastAny_Configure(launch_dir);
 	}
 	ReconfigVideo(rmode);
 	UseSD = (ncfg->Config & NIN_CFG_USB) == 0;
@@ -925,6 +893,10 @@ int main(int argc, char **argv)
 			free(DIBuf);
 		}
 	}
+
+	// Fast Any% launcher: check the disc and hand the kernel the right codes.
+	if(argsboot == false && !isWiiVC)
+		FastAny_PrepareCodes(CurDICMD);
 
 	if(SaveSettings)
 	{
