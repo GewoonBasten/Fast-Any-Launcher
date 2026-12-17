@@ -1452,7 +1452,8 @@ int main(int argc, char **argv)
 			// Enable PAL60.
 			sram->ntd |= 0x40;
 
-			// TODO: Set the progressive scan flag on PAL?
+			if (progressive)
+				sram->flags |= 0x80;
 		}
 		else
 		{
