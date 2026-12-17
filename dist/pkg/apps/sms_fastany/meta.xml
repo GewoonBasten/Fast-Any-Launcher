@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <app version="1">
 	<name>SMS Fast Any% Launcher</name>
-	<coder>Basten (based on Nintendont by FIX94, crediar and contributors)</coder>
+	<coder>Basten</coder>
 	<version>0.1.1</version>
 	<release_date>20261217000000</release_date>
 	<short_description>Super Mario Sunshine Fast Any% from disc</short_description>
-	<long_description>Boots the Super Mario Sunshine disc in the drive (JP 1.0, US or PAL) through Nintendont with the Fast Any% and Fix Manta Splitting codes from gct.zint.ch. Forces 480p when a component or HDMI cable is connected, PAL included.
-
-Based on Nintendont (GPLv2): https://github.com/FIX94/Nintendont</long_description>
+	<long_description>Boots Super Mario Sunshine disc in the drive (JP 1.0, US or PAL) through Nintendont with the Fast Any% and Fix Manta Splitting codes. Forces 480p when a component or HDMI cable is connected, PAL included.</long_description>
 	<no_ios_reload/>
 	<ahb_access/>
 </app>
