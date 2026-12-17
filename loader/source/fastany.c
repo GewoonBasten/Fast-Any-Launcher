@@ -76,8 +76,8 @@ void FastAny_PrepareCodes(u32 diCmd)
 		ShowMessageScreenAndExit("Out of memory.", 1);
 	memset(hdr, 0, 0x20);
 	DCFlushRange(hdr, 0x20);
+	/* ReadRealDisc copies into hdr through the cache, so no invalidate here. */
 	ReadRealDisc(hdr, 0, 0x20, diCmd);
-	DCInvalidateRange(hdr, 0x20);
 
 	char id[7];
 	memcpy(id, hdr, 6);
