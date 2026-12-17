@@ -3,7 +3,7 @@
 Homebrew Channel app for the Super Mario Sunshine Fast Any% category.
 
 - Boots the disc in the drive (JP 1.0, US or PAL). No menu.
-- Loads the Fast Any% and Fix Manta Splitting codes from [gct.zint.ch](https://gct.zint.ch) for that version.
+- Loads the Fast Any% and Fix Manta Splitting codes from [gct.zint.ch](https://gct.zint.ch) for that version, plus No aggro 3rd Chomplet (from Moonshine).
 - Forces 480p, PAL included. Read speed unlock is always off.
 
 ## Install

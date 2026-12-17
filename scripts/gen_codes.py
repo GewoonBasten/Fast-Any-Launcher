@@ -3,7 +3,7 @@
 import os
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 out = ['// Generated from codes/*.gct by scripts/gen_codes.py. Do not edit.',
-       '// "Fast Any%" + "Fix Manta Splitting" from https://gct.zint.ch (BitPatty/gctGenerator).',
+       '// "Fast Any%" + "Fix Manta Splitting" from https://gct.zint.ch, "No aggro 3rd Chomplet" from Moonshine.',
        '#ifndef __FASTANY_CODES_H__', '#define __FASTANY_CODES_H__', '']
 for v in ["GMSJ01", "GMSE01", "GMSP01"]:
     d = open(os.path.join(root, "codes", v + ".gct"), "rb").read()
