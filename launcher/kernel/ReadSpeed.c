@@ -38,12 +38,16 @@ static u32 CMDLastBlock = UINT_MAX;
 
 extern u32 TITLE_ID;
 u32 UseReadLimit = 1;
+extern u32 RealDiscCMD;
 
 void ReadSpeed_Init()
 {
 	/* Honor the launch setting before the apploader's first reads too.
 	 * DoPatches later adds its ordinary per-title exceptions. */
 	UseReadLimit = ConfigGetConfig(NIN_CFG_REMLIMIT) ? 0 : 1;
+	/* Real disc: the drive is the speed limit, same as after DoPatches. */
+	if(RealDiscCMD != 0)
+		UseReadLimit = 0;
 	if(UseReadLimit == 0)
 		dbgprintf("ReadSpeed:Disabled\r\n");
 	CMDStartTime = 0;
