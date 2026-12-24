@@ -11,6 +11,8 @@
 #include <stdio.h>
 #include <string.h>
 #include <malloc.h>
+#include <stdlib.h>
+#include <unistd.h>
 #include "global.h"
 #include "exi.h"
 #include "dip.h"
@@ -36,12 +38,15 @@ void FastAny_SetupIni(void)
 	gIni.enableCheats = 1;
 	gIni.forceProgressive = 1; /* always, like Moonshine: cable detection is unreliable with HDMI adapters */
 	gIni.disableRumble = 0;
-	gIni.powerButtonShutdown = 0;
+	gIni.powerButtonShutdown = 1;
 	gIni.language = NIN_LAN_AUTO;
 }
 
 void FastAny_PrepareCodes(u32 diCmd)
 {
+	/* Give the drive a moment to settle, like the time spent in a menu. */
+	usleep(2000000);
+
 	u8 *hdr = memalign(32, 0x800);
 	if (!hdr)
 		ShowMessageScreenAndExit("Out of memory.", 1);
@@ -93,6 +98,22 @@ void FastAny_PrepareCodes(u32 diCmd)
 
 	FIL f;
 	UINT wrote = 0;
+	/* Leave the file alone if it already holds these codes. */
+	if (f_open_char(&f, path, FA_READ) == FR_OK)
+	{
+		bool same = false;
+		if (f_size(&f) == size)
+		{
+			u8 *old = malloc(size);
+			if (old && f_read(&f, old, size, &wrote) == FR_OK && wrote == size)
+				same = (memcmp(old, codes, size) == 0);
+			free(old);
+		}
+		f_close(&f);
+		if (same)
+			goto codes_ready;
+	}
+	wrote = 0;
 	if (f_open_char(&f, path, FA_WRITE | FA_CREATE_ALWAYS) != FR_OK)
 		ShowMessageScreenAndExit("Could not write the Fast Any% codes to the SD/USB device.", 1);
 	FRESULT res = f_write(&f, codes, size, &wrote);
@@ -100,6 +121,7 @@ void FastAny_PrepareCodes(u32 diCmd)
 	if (res != FR_OK || wrote != size)
 		ShowMessageScreenAndExit("Could not write the Fast Any% codes to the SD/USB device.", 1);
 
+codes_ready:
 	snprintf(ncfg->CheatPath, sizeof(ncfg->CheatPath), "%sfastany_%s.gct", dir, id);
 	ncfg->Config |= NIN_CFG_CHEATS | NIN_CFG_CHEAT_PATH;
 	ncfg->Config &= ~NIN_CFG_REMLIMIT;

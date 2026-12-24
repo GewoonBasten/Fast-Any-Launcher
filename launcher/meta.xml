@@ -2,8 +2,8 @@
 <app version="1">
 	<name>SMS Fast Any% Launcher</name>
 	<coder>Basten</coder>
-	<version>1.0</version>
-	<release_date>20261217000000</release_date>
+	<version>1.0.3</version>
+	<release_date>20261224000000</release_date>
 	<short_description>Super Mario Sunshine Fast Any% from disc</short_description>
 	<long_description>Boots Super Mario Sunshine disc in the drive (JP 1.0, US or PAL) through Nintendont with the Fast Any%, Fix Manta Splitting and No aggro 3rd Chomplet codes. Forces 480p, PAL included.</long_description>
 	<ahb_access/>
